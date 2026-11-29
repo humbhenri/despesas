@@ -42,7 +42,7 @@
           [schema-version :as schema-versions]
           (jdbc/execute! (data-source) (sql/format {:select :* :from :schema-version})
                          {:builder-fn rs/as-unqualified-lower-maps})]
-      (is (= 1 (count schema-versions)))
+      (is (= 2 (count schema-versions)))
       (is (= {:description "add despesas tables"
               :script "V1__add_despesas_tables.sql"
               :success true}
