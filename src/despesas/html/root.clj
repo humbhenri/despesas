@@ -132,11 +132,12 @@
   [:div
    (when flash
      [:div {:class (tw [:flex :items-center :bg-blue-500 :text-white :font-bold :px-4 :py-3])} flash])
-   [:div.flex.justify-end
-    [:a {:class (tw [tw-primary-button :mt-5 :mb-4])
-         :href "/view/despesas/item/new"
-         :title "Adiciona nova despesa"}
-     "Adicionar"]]
+   (when (= page 0)
+     [:div.flex.justify-end
+      [:a {:class (tw [tw-primary-button :mt-5 :mb-4])
+           :href "/view/despesas/item/new"
+           :title "Adiciona nova despesa"}
+       "Adicionar"]])
    [:div.shadow-xl
     (map item-component despesas)
     (loader (inc page))]])

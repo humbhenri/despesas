@@ -35,10 +35,11 @@
    :api-component (component/using (api/new-api-component config) [:memory-state-component :data-source])))
 
 (defn -main []
-  (let [system (-> (config/read-config)
+  (let [config (config/read-config)
+        system (-> config
                    (api-system)
                    (component/start-system))]
-    (log/info "Starting system")
+    (log/info "Starting system at port " (-> config :server :port))
     (.addShutdownHook
      (Runtime/getRuntime)
      (new Thread #(component/stop-system system)))))
