@@ -246,8 +246,7 @@
                   id (-> context :request :path-params :id (parse-uuid))
                   query (->
                          {:delete-from :despesas :where [:= id :despesas.id]}
-                         (sql/format))
-                  ]
+                         (sql/format))]
               (log/info "delete despesa with id:" id)
               (jdbc/execute! (data-source) query)
               (assoc context :response (redirect-root "Despesa deletada."))))})
