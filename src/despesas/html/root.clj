@@ -27,6 +27,9 @@
 (def tw-primary-button
   [:bg-blue-500 :hover:bg-blue-400 :text-white :font-bold :py-2 :px-4 :border-b-4 :border-blue-700 :hover:border-blue-500 :rounded])
 
+(def tw-back-button
+  [:text-black :font-bold :py-2 :px-4 :border-b-4 :rounded])
+
 (def tw-cancel-button
   [:bg-red-500 :hover:bg-red-400 :text-white :font-bold :py-2 :px-4 :border-b-4 :border-red-700 :hover:border-red-500 :rounded])
 
@@ -156,6 +159,9 @@
     [:label "Data:"]
     [:span {:class (tw [:font-bold])} (format-date (str created_at))]]
    [:div {:class "mt-5 gap-2 flex"}
+    [:button {:class (tw [tw-back-button])
+              :hx-get "/"}
+     "Voltar"]
     [:button {:class (tw [tw-primary-button])
               :hx-get (format "/view/despesas/item/%s/edit" id)}
      "Editar"]
